@@ -1,0 +1,43 @@
+name: dockerhub
+
+# Copies this GitHub repo's description, README and topics to the Docker Hub
+# repository: the description becomes the short description, the README the
+# overview, and topics that are Docker Hub category slugs (at most 3) the
+# categories. Run it by hand after changing the description or topics.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - .github/workflows/dockerhub.yml
+  workflow_dispatch:
+
+env:
+  IMAGE: miti99/grasscutter
+  DOCKERHUB_USERNAME: miti99
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - id: repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          meta=$(gh repo view "$GITHUB_REPOSITORY" --json description,repositoryTopics)
+          slugs=$(curl -fsS https://hub.docker.com/v2/categories | jq -c 'map(.slug)')
+          {
+            echo "description=$(echo "$meta" | jq -r '.description // ""')"
+            echo "categories=$(echo "$meta" | jq -r --argjson s "$slugs" \
+              '[.repositoryTopics // [] | .[].name | select(IN($s[]))][:3] | join(" ")')"
+          } >>"$GITHUB_OUTPUT"
+      - uses: tiennm99/docker-images/.github/actions/dockerhub-metadata@main
+        with:
+          repository: ${{ env.IMAGE }}
+          username: ${{ env.DOCKERHUB_USERNAME }}
+          token: ${{ secrets.DOCKERHUB_TOKEN }}
+          description: ${{ steps.repo.outputs.description }}
+          readme: README.md
+          categories: ${{ steps.repo.outputs.categories }}

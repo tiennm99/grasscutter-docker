@@ -69,3 +69,11 @@ NotThorny adds a release the check does not scan. Agents follow the
 `linux/amd64` and `linux/arm64` and pushes to Docker Hub as `miti99`. It needs
 the repository secret `DOCKERHUB_TOKEN`, a Docker Hub access token with
 read and write scope.
+
+`.github/workflows/dockerhub.yml` copies this GitHub repo's description,
+`README.md` and topics to the Docker Hub repository, using the
+`dockerhub-metadata` action from `tiennm99/docker-images`. Topics that match a
+[Docker Hub category](https://hub.docker.com/v2/categories) slug, at most 3,
+become its categories; the description must stay within 100 characters. It
+runs when `README.md` changes on `main`; after editing the description or
+topics on GitHub, run it by hand: `gh workflow run dockerhub`.
