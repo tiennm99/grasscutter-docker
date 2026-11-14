@@ -1,0 +1,22 @@
+# Grasscutter on Coolify with an external MongoDB, such as a MongoDB Atlas
+# cluster. Coolify's proxy serves the HTTP dispatch on the app's domain with
+# TLS; the game's UDP port is published on the host, because no HTTP proxy
+# (Traefik, Cloudflare) can carry it.
+#
+# Set in Coolify: the domain of the grasscutter service (port 443),
+# GC_DB_URI, GC_GAME_ACCESS_ADDRESS (the server's public IP), and GC_TAG (the
+# game version, such as 7.0) if not latest. GC_DB_NAME defaults to grasscutter.
+services:
+  grasscutter:
+    image: miti99/grasscutter:${GC_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      SERVICE_FQDN_GRASSCUTTER_443: ""
+      GC_DB_URI: ${GC_DB_URI:?MongoDB connection string}
+      GC_DB_NAME: ${GC_DB_NAME:-grasscutter}
+      GC_ACCESS_ADDRESS: ${SERVICE_FQDN_GRASSCUTTER}
+      GC_DISPATCH_ACCESS_PORT: "443"
+      GC_DISPATCH_TLS: "false"
+      GC_GAME_ACCESS_ADDRESS: ${GC_GAME_ACCESS_ADDRESS:?server public IP}
+    ports:
+      - "22102:22102/udp"

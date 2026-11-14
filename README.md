@@ -29,7 +29,8 @@ and play.
 | --- | --- |
 | [bundled-mongodb](examples/bundled-mongodb/compose.yml) | MongoDB container next to the server |
 | [external-mongodb](examples/external-mongodb/compose.yml) | Your own MongoDB, such as Atlas |
-| [coolify](examples/coolify/compose.yml) | Coolify app with a domain for dispatch |
+| [coolify-bundled-mongodb](examples/coolify-bundled-mongodb/compose.yml) | Coolify app with a MongoDB service |
+| [coolify-external-mongodb](examples/coolify-external-mongodb/compose.yml) | Coolify app with your own MongoDB |
 
 ## Docs
 
