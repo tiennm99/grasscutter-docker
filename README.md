@@ -7,7 +7,8 @@ the same builds the [Cultivation](https://github.com/NotThorny/Cultivation)
 launcher downloads, so a server needs nothing but MongoDB.
 
 Images: `miti99/grasscutter:<tag>` on Docker Hub, for `linux/amd64` and
-`linux/arm64`. `latest` is the newest LunaGC build; every tag is listed in
+`linux/arm64`. Pick the tag by game version, such as `:7.0`, `:6.6` or
+`:5.0`; `latest` is the newest build. Every tag is listed in
 [docs/variants.md](docs/variants.md).
 
 ## Quick start

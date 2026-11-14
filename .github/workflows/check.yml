@@ -17,6 +17,7 @@ jobs:
       - uses: actions/checkout@v7
       - run: shellcheck -s sh docker/*.sh scripts/*.sh
       - run: yamllint --strict .
+      - run: jq -f scripts/tags.jq variants.json >/dev/null
       - run: docker run --rm -i -v "$PWD/.hadolint.yaml:/.config/hadolint.yaml:ro" hadolint/hadolint:latest < Dockerfile
 
   variants:

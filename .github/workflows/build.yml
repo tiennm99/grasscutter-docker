@@ -7,11 +7,12 @@ on:
       - Dockerfile
       - docker/**
       - variants.json
+      - scripts/tags.jq
       - .github/workflows/build.yml
   workflow_dispatch:
     inputs:
       tags:
-        description: Space-separated variant tags to build (empty builds all)
+        description: Space-separated tags to build, full or short such as 7.0 (empty builds all)
         required: false
         default: ""
 
@@ -24,22 +25,21 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       variants: ${{ steps.select.outputs.variants }}
-      latest: ${{ steps.select.outputs.latest }}
     steps:
       - uses: actions/checkout@v7
       - id: select
         env:
           TAGS: ${{ inputs.tags }}
         run: |
-          variants=$(jq -c --arg tags "$TAGS" '
+          # scripts/tags.jq adds each variant's published tags (own, short, latest).
+          variants=$(jq -f scripts/tags.jq variants.json | jq -c --arg tags "$TAGS" '
             ($tags | split(" ") | map(select(. != ""))) as $want
-            | [.variants[] | select(($want | length) == 0 or (.tag | IN($want[])))]' variants.json)
+            | [.[] | select(($want | length) == 0 or any(.tags[]; IN($want[])))]')
           if [ "$(echo "$variants" | jq length)" -eq 0 ]; then
             echo "No variant matches: $TAGS" >&2
             exit 1
           fi
           echo "variants=$variants" >>"$GITHUB_OUTPUT"
-          echo "latest=$(jq -r .latest variants.json)" >>"$GITHUB_OUTPUT"
 
   build:
     needs: matrix
@@ -64,13 +64,11 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - id: tags
         env:
-          TAG: ${{ matrix.variant.tag }}
-          LATEST: ${{ needs.matrix.outputs.latest }}
+          TAGS: ${{ join(matrix.variant.tags, ' ') }}
         run: |
           {
             echo "list<<EOF"
-            echo "$IMAGE:$TAG"
-            if [ "$TAG" = "$LATEST" ]; then echo "$IMAGE:latest"; fi
+            for t in $TAGS; do echo "$IMAGE:$t"; done
             echo "EOF"
           } >>"$GITHUB_OUTPUT"
       - uses: docker/build-push-action@v7

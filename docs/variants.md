@@ -12,15 +12,33 @@ archive and sha256; the build fails if the download does not match.
 | Grasscutter Quests | `grasscutter-quests-4.0` | Grasscutter 4.0 with quest fixes |
 | Grasscutter | `grasscutter-2.6`, `2.7`, `2.8`, `2.8-dev`, `3.0`, `3.1`, `3.2`, `3.3`, `3.4`, `3.7`, `4.7` | Older AIO builds, per game version |
 
-`latest` points at the tag named by `latest` in `variants.json`, currently
-`lunagc-7.0`. The number in a tag is the game version the server targets; the
-client must match it.
+The number in a tag is the game version the server targets; the client must
+match it.
+
+## Short tags
+
+Every game version also has a short tag, such as `miti99/grasscutter:7.0`,
+`:6.6` or `:5.0`, which points at that version's build. Pick a full tag only
+for a build the short tag does not cover.
+
+- The short tag comes from the number at the end of the full tag:
+  `lunagc-7.0` is published as `7.0` too. `grasscutter-2.8-dev` has none.
+- When two builds target the same version, `aliases` in `variants.json` names
+  the one the short tag points at: `3.7` is `grasscutter-culti-3.7` and `4.0`
+  is `grasscutter-culti-4.0`. `grasscutter-3.7` and `grasscutter-quests-4.0`
+  keep only their full tags.
+- `latest` points at the variant named by `latest` in `variants.json`,
+  currently `lunagc-7.0`.
+
+[`scripts/tags.jq`](../scripts/tags.jq) works out these tags, and fails when a
+shared version has no entry in `aliases`. To list them:
+`jq -f scripts/tags.jq variants.json | jq -r '.[].tags | join(" ")'`.
 
 ## Build locally
 
 ```sh
-scripts/build.sh lunagc-7.0            # builds grasscutter:lunagc-7.0
-scripts/build.sh lunagc-7.0 my/image   # builds my/image:lunagc-7.0
+scripts/build.sh 7.0                   # builds grasscutter:lunagc-7.0, :7.0 and :latest
+scripts/build.sh lunagc-7.0 my/image   # the same tags on my/image
 ```
 
 The build downloads the archive (300 to 600 MB) and needs about 8 GB of free
@@ -35,10 +53,11 @@ The weekly `check` workflow fails when NotThorny publishes an archive that
    the API shows no digest, compute it:
    `curl -fsSL <asset-url> | sha256sum`.
 2. Add an entry to `variants.json` with its `tag`, `release`, `asset` and
-   `sha256`. Move `latest` to it when it is the newest game version.
+   `sha256`. Move `latest` to it when it is the newest game version. When its
+   game version already has a build, set `aliases` for that version.
 3. Build it with `scripts/build.sh <tag>` and start it once against MongoDB.
 4. Push to `main`. The `build` workflow publishes every variant; to publish
-   only some, run it by hand with their tags.
+   only some, run it by hand with their full or short tags.
 
 ## Build workflow
 

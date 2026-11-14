@@ -3,7 +3,7 @@
 # because no HTTP proxy (Traefik, Cloudflare) can carry it.
 #
 # Set in Coolify: the domain of the grasscutter service (port 443),
-# GC_GAME_ACCESS_ADDRESS (the server's public IP), and GC_TAG if not latest.
+# GC_GAME_ACCESS_ADDRESS (the server's public IP), and GC_TAG (game version, such as 7.0) if not latest.
 # For an external database, delete the mongodb service and set GC_DB_URI.
 services:
   grasscutter:

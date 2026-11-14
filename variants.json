@@ -1,5 +1,9 @@
 {
   "latest": "lunagc-7.0",
+  "aliases": {
+    "3.7": "grasscutter-culti-3.7",
+    "4.0": "grasscutter-culti-4.0"
+  },
   "variants": [
     {
       "tag": "grasscutter-2.6",
