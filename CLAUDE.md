@@ -9,7 +9,9 @@ Docker Hub.
   step when a tag family is added.
 - `docker/prepare.sh` must handle every archive layout in `variants.json`.
   After changing it, build at least one zip and one rar variant
-  (`scripts/build.sh <tag>`) and start each against MongoDB.
+  (`scripts/build.sh <tag>`) and run `scripts/smoke-test.sh` on each.
+- To check NotThorny for new or changed archives and add them, follow the
+  `update-variants` skill in `.claude/skills/`.
 - Lint before committing: `shellcheck -s sh docker/*.sh scripts/*.sh`,
   `yamllint --strict .`, and hadolint on the Dockerfile.
 - Pushing changes to `Dockerfile`, `docker/` or `variants.json` on `main`

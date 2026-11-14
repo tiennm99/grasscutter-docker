@@ -47,7 +47,9 @@ disk while it unpacks.
 ## Add a new archive
 
 The weekly `check` workflow fails when NotThorny publishes an archive that
-`variants.json` lacks, or when a known archive's sha256 changes. To add one:
+`variants.json` lacks, when a known archive's sha256 changes, or when
+NotThorny adds a release the check does not scan. Agents follow the
+`update-variants` skill in `.claude/skills/`. To add one by hand:
 
 1. Run `scripts/check-variants.sh` to see the new asset and its digest. When
    the API shows no digest, compute it:
@@ -55,7 +57,9 @@ The weekly `check` workflow fails when NotThorny publishes an archive that
 2. Add an entry to `variants.json` with its `tag`, `release`, `asset` and
    `sha256`. Move `latest` to it when it is the newest game version. When its
    game version already has a build, set `aliases` for that version.
-3. Build it with `scripts/build.sh <tag>` and start it once against MongoDB.
+3. Build it with `scripts/build.sh <tag>` and test it with
+   `scripts/smoke-test.sh grasscutter:<tag>`, which starts it against a
+   throwaway MongoDB and checks dispatch and account creation.
 4. Push to `main`. The `build` workflow publishes every variant; to publish
    only some, run it by hand with their full or short tags.
 
