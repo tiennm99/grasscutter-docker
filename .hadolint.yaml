@@ -1,0 +1,3 @@
+# apt packages follow the base image's release on purpose; no exact pins.
+ignored:
+  - DL3008

@@ -1,0 +1,155 @@
+{
+  "latest": "lunagc-7.0",
+  "variants": [
+    {
+      "tag": "grasscutter-2.6",
+      "release": "archive",
+      "asset": "Grasscutter2.6.rar",
+      "sha256": "0afb89d7e33f69cb4184e02336e1341ff5eea042e2f24e08460f4a594d36bb59"
+    },
+    {
+      "tag": "grasscutter-2.7",
+      "release": "archive",
+      "asset": "Grasscutter2.7.zip",
+      "sha256": "6b3d93bc2484bb5a15ad0f2d2213a03f9e41f6ab16eba6bf43eb74e34b3ed91c"
+    },
+    {
+      "tag": "grasscutter-2.8",
+      "release": "archive",
+      "asset": "Grasscutter2.8.zip",
+      "sha256": "091dfe69d28218599a1728e544fef330c7105c7f01a34b4e3906417e16fc71b6"
+    },
+    {
+      "tag": "grasscutter-2.8-dev",
+      "release": "archive",
+      "asset": "Grasscutter2.8-dev.rar",
+      "sha256": "cf38c22e69a2b5694a65b7fe0ce9010ffb7e35a0a3d7ce0118748f360c2e845f"
+    },
+    {
+      "tag": "grasscutter-3.0",
+      "release": "archive",
+      "asset": "Grasscutter3.0.rar",
+      "sha256": "9471ec7297d9cbbd8ca361043eba4f490c756a951ec6d9875fe011f03ad1e8f5"
+    },
+    {
+      "tag": "grasscutter-3.1",
+      "release": "archive",
+      "asset": "Grasscutter3.1.rar",
+      "sha256": "f21d307f0b03095cbea6e30b9214b62e07c88f3d8032c968d2afc1451793306c"
+    },
+    {
+      "tag": "grasscutter-3.2",
+      "release": "archive",
+      "asset": "Grasscutter3.2.rar",
+      "sha256": "5bcf863e8dedc9438db992a5f32dc612c8a1c3b1afd0ffcc6cfd91f560ee5fa8"
+    },
+    {
+      "tag": "grasscutter-3.3",
+      "release": "archive",
+      "asset": "Grasscutter3.3.zip",
+      "sha256": "2584ceee3ea63dcaa4d9d68351b313b5884a14aa78c1be845c32b56318ead30d"
+    },
+    {
+      "tag": "grasscutter-3.4",
+      "release": "archive",
+      "asset": "Grasscutter3.4.zip",
+      "sha256": "61103f6b990fe7555b67ef4957f430d5519846eb64118c26b7a3a716d82837f9"
+    },
+    {
+      "tag": "grasscutter-3.7",
+      "release": "archive",
+      "asset": "Grasscutter3.7-1.6.0.zip",
+      "sha256": "e518cd7507feb24da1a6f4a65e16518dc274a44ccec7e5bfa7c31e66eda65a09"
+    },
+    {
+      "tag": "grasscutter-4.7",
+      "release": "culti-aio",
+      "asset": "Grasscutter47.zip",
+      "sha256": "e1eabc08ce9844d930d6d0df96dc342a5bfbbc3e392ec797c6d1871642c053d7"
+    },
+    {
+      "tag": "grasscutter-culti-3.5",
+      "release": "archive",
+      "asset": "GrasscutterCulti3.5.zip",
+      "sha256": "601856682ac549fcd92522e08fb65cb90ef6c9b34cb334d74bfcd376f700a60a"
+    },
+    {
+      "tag": "grasscutter-culti-3.6",
+      "release": "archive",
+      "asset": "GrasscutterCulti3.6.zip",
+      "sha256": "afb6652d9680593d6229af28aecd6bb954657bb9e21252e6e56e40a30c3d9982"
+    },
+    {
+      "tag": "grasscutter-culti-3.7",
+      "release": "archive",
+      "asset": "GrasscutterCulti3.7.zip",
+      "sha256": "88ee2f2c1bf65d96d2cf2214eb002615dc6cd912bafff719881e4a85d37aaf62"
+    },
+    {
+      "tag": "grasscutter-culti-4.0",
+      "release": "culti-aio",
+      "asset": "GrasscutterCulti.zip",
+      "sha256": "8159a6212d5e91e91b2b8eb80b86dd872a238cd27ae22b9f37ca3f6f3630a9b5"
+    },
+    {
+      "tag": "grasscutter-quests-4.0",
+      "release": "culti-aio",
+      "asset": "GrasscutterQuests.zip",
+      "sha256": "5b019b1a3cff667df3f52b116410a64e89cd5272f37eefc8acff76cd82d4c1e9"
+    },
+    {
+      "tag": "lunagc-5.0",
+      "release": "culti-aio",
+      "asset": "GrasscutterLunaGC50.zip",
+      "sha256": "c2735bc26981a85a804517879cf183087165cee04d61a5ceed543e1cff2c7dd3"
+    },
+    {
+      "tag": "lunagc-5.3",
+      "release": "culti-aio",
+      "asset": "GrasscutterLunaGC53.zip",
+      "sha256": "8a8d3a466bf5c2dbc4832dbdc02f64f9ef0b602a6ded2da881b7f0f350cbf9ab"
+    },
+    {
+      "tag": "lunagc-5.4",
+      "release": "culti-aio",
+      "asset": "GrasscutterLunaGC54.zip",
+      "sha256": "aaa5315fbc213d95b51ea7570fbb8acd396d369832898971ffe493169c2a4c58"
+    },
+    {
+      "tag": "lunagc-6.0",
+      "release": "culti-aio",
+      "asset": "GrasscutterLunaGC60.zip",
+      "sha256": "cefca4fc4fe82c038faf07d90a6962c64641b8edcdc9169e4a1f73a69e979da2"
+    },
+    {
+      "tag": "lunagc-6.1",
+      "release": "culti-aio",
+      "asset": "GrasscutterLunaGC61.zip",
+      "sha256": "dbd4d762e50cb4d010a881b479465550d1636d70ef4b9ff4c6daeda0a2b14d45"
+    },
+    {
+      "tag": "lunagc-6.5",
+      "release": "culti-aio",
+      "asset": "GrasscutterLunaGC65.zip",
+      "sha256": "aeb799adcd77cf145c062fd0eb1ce11df8041c62bf20f56eccf65604a06f98d3"
+    },
+    {
+      "tag": "lunagc-6.6",
+      "release": "culti-aio",
+      "asset": "GrasscutterLunaGC66.zip",
+      "sha256": "533f05f9d28925e5812df47f218a36f958f14ab59474575f806962296e541332"
+    },
+    {
+      "tag": "lunagc-7.0",
+      "release": "culti-aio",
+      "asset": "GrasscutterLunaGC70.zip",
+      "sha256": "3c3798c4de7aec27500e146907847d9a4c10080f2883b63bc899efa3526a003e"
+    },
+    {
+      "tag": "unknownanimegameps-5.2",
+      "release": "culti-aio",
+      "asset": "UnknownAnimeGamePS52.zip",
+      "sha256": "a11d8172bae0496f60f3064bfd6bf9d00e1f0eebf2d364c566eb71361c39b0e6"
+    }
+  ]
+}

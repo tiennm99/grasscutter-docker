@@ -1,0 +1,88 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Dockerfile
+      - docker/**
+      - variants.json
+      - .github/workflows/build.yml
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: Space-separated variant tags to build (empty builds all)
+        required: false
+        default: ""
+
+env:
+  IMAGE: miti99/grasscutter
+  DOCKERHUB_USERNAME: miti99
+
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      variants: ${{ steps.select.outputs.variants }}
+      latest: ${{ steps.select.outputs.latest }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: select
+        env:
+          TAGS: ${{ inputs.tags }}
+        run: |
+          variants=$(jq -c --arg tags "$TAGS" '
+            ($tags | split(" ") | map(select(. != ""))) as $want
+            | [.variants[] | select(($want | length) == 0 or (.tag | IN($want[])))]' variants.json)
+          if [ "$(echo "$variants" | jq length)" -eq 0 ]; then
+            echo "No variant matches: $TAGS" >&2
+            exit 1
+          fi
+          echo "variants=$variants" >>"$GITHUB_OUTPUT"
+          echo "latest=$(jq -r .latest variants.json)" >>"$GITHUB_OUTPUT"
+
+  build:
+    needs: matrix
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        variant: ${{ fromJSON(needs.matrix.outputs.variants) }}
+    name: ${{ matrix.variant.tag }}
+    steps:
+      - uses: actions/checkout@v7
+      # An unpacked AIO archive takes several GB; the runner image's
+      # preinstalled SDKs are not needed here.
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
+      - uses: docker/setup-qemu-action@v4
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          username: ${{ env.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - id: tags
+        env:
+          TAG: ${{ matrix.variant.tag }}
+          LATEST: ${{ needs.matrix.outputs.latest }}
+        run: |
+          {
+            echo "list<<EOF"
+            echo "$IMAGE:$TAG"
+            if [ "$TAG" = "$LATEST" ]; then echo "$IMAGE:latest"; fi
+            echo "EOF"
+          } >>"$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.tags.outputs.list }}
+          build-args: |
+            AIO_URL=https://github.com/NotThorny/Grasscutter/releases/download/${{ matrix.variant.release }}/${{ matrix.variant.asset }}
+            AIO_SHA256=${{ matrix.variant.sha256 }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ matrix.variant.tag }}

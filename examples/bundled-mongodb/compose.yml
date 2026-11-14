@@ -1,0 +1,23 @@
+# Grasscutter with its own MongoDB on one host.
+# Copy .env.example to .env, set GC_ACCESS_ADDRESS, then: docker compose up -d
+services:
+  grasscutter:
+    image: miti99/grasscutter:${GC_TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+    environment:
+      GC_DB_URI: mongodb://mongodb:27017
+      GC_ACCESS_ADDRESS: ${GC_ACCESS_ADDRESS:?set GC_ACCESS_ADDRESS in .env}
+    ports:
+      - "443:443/tcp"
+      - "22102:22102/udp"
+
+  mongodb:
+    image: mongo:8
+    restart: unless-stopped
+    volumes:
+      - mongodb-data:/data/db
+
+volumes:
+  mongodb-data:
