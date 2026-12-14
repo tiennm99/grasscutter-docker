@@ -6,7 +6,7 @@ on:
   pull_request:
   schedule:
     # Weekly: fails when NotThorny publishes an AIO archive variants.json lacks.
-    - cron: "0 3 * * 1"
+    - cron: "0 0 * * 1"
   workflow_dispatch:
 
 jobs:
